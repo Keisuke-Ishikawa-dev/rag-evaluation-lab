@@ -13,9 +13,10 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -e . pytest
+      - run: pip install -e '.[dev]'
       - run: pytest -q
       - run: rag-eval --min-recall 0.95 --min-mrr 0.90
+      - run: python -m compileall -q src tests
       - uses: actions/upload-artifact@v4
         with:
           name: rag-evaluation-report

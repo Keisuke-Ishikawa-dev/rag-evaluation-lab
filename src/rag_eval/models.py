@@ -36,9 +36,11 @@ class SearchResult:
 @dataclass(frozen=True, slots=True)
 class CaseResult:
     case_id: str
+    question: str
     retrieved_document_ids: tuple[str, ...]
     recall_at_k: float
     reciprocal_rank: float
     context_precision: float
     term_coverage: float
     latency_ms: float
+    retrieved_chunks: tuple[dict, ...] = ()

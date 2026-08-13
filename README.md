@@ -1,6 +1,6 @@
 # RAG Evaluation Lab
 
-Offline, reproducible evaluation of RAG retrieval configurations. The project compares chunking strategies on a manually labelled dataset and reports retrieval quality instead of relying on visual inspection or a few hand-picked prompts.
+Complete local application for reproducible evaluation of RAG retrieval configurations. It includes a persistent workspace, API and web UI for importing documents, running experiments, comparing metrics and inspecting retrieved chunks for every eval case.
 
 ## Current capabilities
 
@@ -11,13 +11,38 @@ Offline, reproducible evaluation of RAG retrieval configurations. The project co
 - Recall@K, MRR, context precision, relevant-term coverage and latency;
 - JSON results and Markdown comparison report;
 - no API key or external model required.
+- persistent SQLite experiment history;
+- FastAPI and browser UI;
+- document/dataset import;
+- BM25, offline semantic char-ngram and hybrid RRF retrieval;
+- per-case error inspection and saved experiment comparison.
+
+## Complete user flow
+
+1. Open the preloaded sample workspace or import Markdown documents.
+2. Replace the labelled JSON eval dataset when needed.
+3. Select fixed/paragraph chunking and BM25/semantic/hybrid retrieval.
+4. Run an experiment from the browser.
+5. Compare saved Recall@K, MRR, context precision, term coverage and latency.
+6. Open any eval case and inspect every retrieved chunk and score.
+7. Export a saved run as a Markdown report.
+
+Experiment history and imported workspace data survive application restarts through SQLite and the workspace volume.
 
 ## Run
 
 ```bash
 python -m venv .venv
-.venv/bin/pip install -e .
-.venv/bin/rag-eval
+.venv/bin/pip install -e '.[dev]'
+.venv/bin/rag-eval-web
+```
+
+Open <http://127.0.0.1:8080>.
+
+Docker alternative:
+
+```bash
+docker compose up --build
 ```
 
 Generated files: `reports/results.json` and `reports/report.md`.
@@ -47,10 +72,17 @@ Retrieval errors should be separated from generation errors. This baseline makes
 
 ## Next milestones
 
-1. Add a lightweight vector/semantic retriever and hybrid ranking.
+1. Replace the lightweight char-ngram semantic baseline with pluggable embedding adapters.
 2. Add answer generation adapters for Ollama and OpenAI.
 3. Measure groundedness, citation correctness and answer relevance.
-4. Add HTML comparison dashboard and regression thresholds for CI.
-5. Add noisy documents, unanswerable questions and prompt-injection cases.
+4. Add noisy documents, unanswerable questions and prompt-injection cases.
+5. Add user authentication for a hosted multi-user deployment.
+
+## Current limits
+
+- offline semantic retrieval uses deterministic character n-grams, not a neural embedding model;
+- experiments run synchronously because the bundled corpus is small;
+- the application evaluates retrieval; generation eval remains an explicit next layer;
+- workspace access is local and unauthenticated, suitable for a local/Docker demo.
 
 This is a portfolio evaluation project using a synthetic corporate-support corpus. It does not claim production benchmark results.

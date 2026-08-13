@@ -7,9 +7,19 @@ name = "rag-evaluation-lab"
 version = "0.1.0"
 description = "Offline evaluation laboratory for RAG retrieval configurations"
 requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110,<1",
+  "uvicorn>=0.29,<1",
+  "pydantic>=2.6,<3",
+  "python-multipart>=0.0.9,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "httpx>=0.27,<1"]
 
 [project.scripts]
 rag-eval = "rag_eval.cli:main"
+rag-eval-web = "rag_eval.web:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
