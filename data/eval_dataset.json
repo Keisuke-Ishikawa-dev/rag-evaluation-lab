@@ -1,0 +1,14 @@
+[
+  {"id":"return-window","question":"Сколько дней есть на возврат обычного товара?","relevant_document_ids":["returns_policy"],"relevant_terms":["14","календарных","дней"]},
+  {"id":"refund-time","question":"Когда вернут деньги на карту после приёмки возврата?","relevant_document_ids":["returns_policy"],"relevant_terms":["3","5","рабочих","10","банк"]},
+  {"id":"delivery-address","question":"Можно ли поменять адрес, когда заказ уже передан курьеру?","relevant_document_ids":["delivery_rules"],"relevant_terms":["поддержку","не гарантируется","передан"]},
+  {"id":"regional-delivery","question":"Какой обычный срок доставки заказа в регион?","relevant_document_ids":["delivery_rules"],"relevant_terms":["3","7","рабочих","индекса"]},
+  {"id":"duplicate-payment","question":"Банк подтвердил платёж, но заказ числится неоплаченным. Нужно платить ещё раз?","relevant_document_ids":["payment_and_invoices"],"relevant_terms":["не следует","повторно","номер заказа","одного рабочего дня"]},
+  {"id":"company-invoice","question":"Сколько действует счёт для юридического лица и когда резервируют заказ?","relevant_document_ids":["payment_and_invoices"],"relevant_terms":["5","банковских","поступления оплаты"]},
+  {"id":"login-lock","question":"Что произойдёт после пяти неправильных попыток получить код входа?","relevant_document_ids":["account_security"],"relevant_terms":["15","минут","блокируется"]},
+  {"id":"delete-account","question":"За какой срок удаляются персональные данные после удаления аккаунта?","relevant_document_ids":["account_security"],"relevant_terms":["30","дней","законодательства"]},
+  {"id":"critical-sla","question":"Как быстро поддержка отвечает на критический инцидент?","relevant_document_ids":["support_sla"],"relevant_terms":["30","минут"]},
+  {"id":"support-evidence","question":"Какие данные приложить к обращению и что отправлять нельзя?","relevant_document_ids":["support_sla"],"relevant_terms":["время ошибки","скриншот","пароли","коды подтверждения"]},
+  {"id":"cancel-renewal","question":"Что будет с доступом после отключения автопродления?","relevant_document_ids":["subscription_policy"],"relevant_terms":["сохраняется","конца","оплаченного периода"]},
+  {"id":"downgrade","question":"Когда начнёт действовать переход на более дешёвый тариф?","relevant_document_ids":["subscription_policy"],"relevant_terms":["следующего","расчётного периода"]}
+]
